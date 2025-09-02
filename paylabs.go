@@ -13,6 +13,7 @@ import (
 	"github.com/google/uuid"
 )
 
+// Config configuration for the Paylabs SDK
 type Config struct {
 	BaseURL    string
 	PrivateKey string
@@ -120,6 +121,7 @@ func (p *Paylabs) client() *http.Client {
 	return p.httpClient
 }
 
+// New creates a new Paylabs instance with the provided configuration.
 func New(config Config) *Paylabs {
 	return &Paylabs{Config: config}
 }

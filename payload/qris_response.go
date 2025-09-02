@@ -1,9 +1,10 @@
 package payload
 
+// QrisResponse represents the response for a QRIS payment request.
 type QrisResponse struct {
 	ErrCode         string        `json:"errCode,omitempty"`
 	ErrCodeDes      string        `json:"errCodeDes,omitempty"`
-	StoreId         string        `json:"storeId,omitempty"`
+	StoreID         string        `json:"storeId,omitempty"`
 	PaymentType     string        `json:"paymentType,omitempty"`
 	RequestAmount   string        `json:"requestAmount,omitempty"`
 	Amount          string        `json:"amount,omitempty"`
@@ -21,7 +22,7 @@ type QrisResponse struct {
 	Tid             string        `json:"tid,omitempty"`
 	Payer           string        `json:"payer,omitempty"`
 	PhoneNumber     string        `json:"phoneNumber,omitempty"`
-	IssuerId        string        `json:"issuerId,omitempty"`
+	IssuerID        string        `json:"issuerId,omitempty"`
 	ProductInfo     []ProductInfo `json:"productInfo,omitempty"`
 	TransFeeRate    string        `json:"transFeeRate,omitempty"`
 	TransFeeAmount  string        `json:"transFeeAmount,omitempty"`

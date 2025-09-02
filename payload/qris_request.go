@@ -1,5 +1,6 @@
 package payload
 
+// QrisRequest represents a request for a QRIS payment.
 type QrisRequest struct {
 	StoreID         string        `json:"storeId,omitempty"`
 	PaymentType     string        `json:"paymentType,omitempty"`
