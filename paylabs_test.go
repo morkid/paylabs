@@ -40,6 +40,12 @@ func TestPaylabsQRIS(t *testing.T) {
 				fmt.Println("X-Request-ID:", req.Header.Get("X-Request-ID"))
 				fmt.Println("X-Timestamp:", req.Header.Get("X-Timestamp"))
 				fmt.Println("Content-type:", req.Header.Get("Content-type"))
+				reqBody, err := io.ReadAll(req.Body)
+				defer req.Body.Close()
+				if err == nil {
+					fmt.Println()
+					fmt.Println(string(reqBody))
+				}
 
 				return &lib.HttpClientInterceptor{
 					Coupdetat: func(req *http.Request) (res *http.Response, err error) {
