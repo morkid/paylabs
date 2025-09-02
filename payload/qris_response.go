@@ -1,7 +1,6 @@
 package payload
 
 type QrisResponse struct {
-	Info
 	ErrCode         string        `json:"errCode,omitempty"`
 	ErrCodeDes      string        `json:"errCodeDes,omitempty"`
 	StoreId         string        `json:"storeId,omitempty"`

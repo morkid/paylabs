@@ -1,7 +1,6 @@
 package payload
 
 type QrisRequest struct {
-	Info
 	StoreID         string        `json:"storeId,omitempty"`
 	PaymentType     string        `json:"paymentType,omitempty"`
 	Amount          string        `json:"amount,omitempty"`
