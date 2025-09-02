@@ -20,6 +20,35 @@ type Config struct {
 	HttpConfig lib.HttpConfig
 }
 
+// Paylabs Golang SDK
+// This is a Go library to integrate your application with Paylabs.
+// Learn More about Paylabs, see: https://paylabs.co.id/api-reference.html.
+//
+// Data Signing Rules:
+//
+//  1. Both Paylabs and Merchant each generate a pair of keys 2048 bits RSA (PKCS8 format). And both will exchanges public key (Not private key).
+//     a. Merchant must send public key to Paylabs CS email (cs@paylabs.co.id)
+//     b. Upon merchant activation, there will be an email sent to merchant containing public key from Paylabs.
+//
+//  2. Please do minify to the body request with the following rules:
+//
+//     - Remove from the JSON format content all the symbols and space related characters such as \n,\r,\t , .
+//
+//     - If the value of the field is null, then you don't have to include such fields in the creating signature process.
+//
+//  3. Prepare the strings:
+//
+//     stringContent: HTTPMethod:EndpointUrl:Lowercase(SHA256Hex(minify(body))):TimeStamp
+//
+//     HTTPMethod: POST
+//
+//     EndpointUrl: /payment/v2.1/va/create
+//
+//     TimeStamp: Request header's X-TIMESTAMP
+//
+//  4. Signing method:
+//
+//     X-SIGNATURE: Base64(SHA256withRSA(stringContent, privateKey))
 type Paylabs struct {
 	Config     Config
 	httpClient *http.Client
