@@ -1,0 +1,7 @@
+/*
+!*.go
+!go.mod
+!.gitignore
+!internal/
+!lib/
+!payload/
