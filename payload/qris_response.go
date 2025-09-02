@@ -18,7 +18,7 @@ type QrisResponse struct {
 	ExpiredTime     string        `json:"expiredTime,omitempty"`
 	Status          string        `json:"status,omitempty"`
 	ProductName     string        `json:"productName,omitempty"`
-	Rrn             string        `json:"rrn,omitempty"`
+	RRN             string        `json:"rrn,omitempty"`
 	Tid             string        `json:"tid,omitempty"`
 	Payer           string        `json:"payer,omitempty"`
 	PhoneNumber     string        `json:"phoneNumber,omitempty"`
