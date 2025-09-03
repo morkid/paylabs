@@ -1,0 +1,17 @@
+stages:
+  - test
+
+default:
+  cache:
+    key: golang
+    paths:
+      - /go
+
+unit-testing:
+  image: golang:1.24.1-bookworm
+  stage: test
+  coverage: /^total:[^\d]+(\d+.\d+)\%/
+  script:
+    - CGO_ENABLED=1 go test -v -cover -coverprofile cover.txt ./...
+    - go tool cover -func cover.txt
+  when: on_success

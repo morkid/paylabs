@@ -7,3 +7,4 @@
 !payload/
 !*.md
 !*.postman_collection.json
+!/.gitlab-ci.yml
