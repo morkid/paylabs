@@ -17,6 +17,7 @@ import (
 type Config struct {
 	BaseURL    string
 	PrivateKey string
+	PublicKey  string
 	PartnerID  string
 	HttpConfig lib.HttpConfig
 }
@@ -53,6 +54,11 @@ type Config struct {
 type Paylabs struct {
 	Config     Config
 	httpClient *http.Client
+}
+
+// ValidateSignature validates the signature of a request.
+func (p *Paylabs) ValidateSignature(signature, body string) error {
+	return internal.SHA256WithRSAValidate(p.Config.PublicKey, body, signature)
 }
 
 func (p *Paylabs) request(path string, body any) (res *http.Response, err error) {
