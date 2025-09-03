@@ -1,0 +1,2164 @@
+{
+	"info": {
+		"_postman_id": "e3ac1c9c-d301-47b8-8b63-3ac5190f2088",
+		"name": "Paylabs API Example",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31221519",
+		"_collection_link": "https://www.postman.com/cloudy-shuttle-759610/paylabs/collection/l1h7up9/paylabs-api-example?action=share&source=collection_link&creator=31221519"
+	},
+	"item": [
+		{
+			"name": "Download Reconciliation File",
+			"item": [
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"transactionType\": \"10\",\r\n    \"payDate\": \"2024-09-14\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://sit-merchant.paylabs.co.id/api-merchant/settle/v2/orderfileurl",
+							"protocol": "https",
+							"host": [
+								"sit-merchant",
+								"paylabs",
+								"co",
+								"id"
+							],
+							"path": [
+								"api-merchant",
+								"settle",
+								"v2",
+								"orderfileurl"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Virtual Account Snap",
+			"item": [
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs(\"/transfer-va/create-va\");\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							},
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-EXTERNAL-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "X-IP-ADDRESS",
+								"value": "103.255.243.34",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"partnerServiceId\": \"  {{mid}}\",\r\n    \"customerNo\": \"34534534\",\r\n    \"virtualAccountNo\": \"14675773355545\",\r\n    \"virtualAccountName\": \"Jokul Doe\",\r\n    \"virtualAccountEmail\": \"jokul@email.com\",\r\n    \"virtualAccountPhone\": \"6281828384858\",\r\n    \"trxId\": \"12345678901234567890\",\r\n    \"totalAmount\": {\r\n        \"value\": \"10000.00\",\r\n        \"currency\": \"IDR\"\r\n    },\r\n    \"billDetails\": [\r\n        {\r\n            \"billCode\": \"01\",\r\n            \"billNo\": \"123456789012345678\",\r\n            \"billName\": \"Bill A for Jan\",\r\n            \"billShortName\": \"Bill A\",\r\n            \"billDescription\": {\r\n                \"english\": \"Maintenance\",\r\n                \"indonesia\": \"Pemeliharaan\"\r\n            },\r\n            \"billSubCompany\": \"00001\",\r\n            \"billAmount\": {\r\n                \"value\": \"10000.00\",\r\n                \"currency\": \"IDR\"\r\n            },\r\n            \"additionalInfo\": {}\r\n        }\r\n    ],\r\n    \"freeTexts\": [\r\n        {\r\n            \"english\": \"Free text\",\r\n            \"indonesia\": \"Tulisan bebas\"\r\n        }\r\n    ],\r\n    \"virtualAccountTrxType\": \"1\",\r\n    \"feeAmount\": {\r\n        \"value\": \"10000.00\",\r\n        \"currency\": \"IDR\"\r\n    },\r\n    \"expiredDate\": \"2025-03-29T23:59:59-07:00\",\r\n    \"additionalInfo\": {\r\n        \"deviceId\": \"12345679237\",\r\n        \"channel\": \"mobilephone\",\r\n        \"paymentType\": \"BCAVA\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/v1.0/transfer-va/create-va",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"v1.0",
+								"transfer-va",
+								"create-va"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Inquiry",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs(\"/transfer-va/status\");\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"partnerServiceId\": \"  {{mid}}\",\r\n    \"customerNo\": \"34534534\",\r\n    \"virtualAccountNo\": \"1467573610226029\",\r\n    \"inquiryRequestId\": \"2024061126600017927\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/v1.0/transfer-va/status",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"v1.0",
+								"transfer-va",
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs(\"/transfer-va/update-va\");\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							},
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-EXTERNAL-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "X-IP-ADDRESS",
+								"value": "103.255.243.34",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"partnerServiceId\": \"  {{mid}}\",\r\n    \"customerNo\": \"34534534\",\r\n    \"virtualAccountNo\": \"14675773355545\",\r\n    \"virtualAccountName\": \"Jokul Doe\",\r\n    \"virtualAccountEmail\": \"jokul@email.com\",\r\n    \"virtualAccountPhone\": \"6281828384858\",\r\n    \"trxId\": \"12345678901234567890\",\r\n    \"totalAmount\": {\r\n        \"value\": \"15000.00\",\r\n        \"currency\": \"IDR\"\r\n    },\r\n    \"billDetails\": [\r\n        {\r\n            \"billCode\": \"01\",\r\n            \"billNo\": \"123456789012345678\",\r\n            \"billName\": \"Bill A for Jan\",\r\n            \"billShortName\": \"Bill A\",\r\n            \"billDescription\": {\r\n                \"english\": \"Maintenance\",\r\n                \"indonesia\": \"Pemeliharaan\"\r\n            },\r\n            \"billSubCompany\": \"00001\",\r\n            \"billAmount\": {\r\n                \"value\": \"15000.00\",\r\n                \"currency\": \"IDR\"\r\n            },\r\n            \"additionalInfo\": {}\r\n        }\r\n    ],\r\n    \"freeTexts\": [\r\n        {\r\n            \"english\": \"Free text\",\r\n            \"indonesia\": \"Tulisan bebas\"\r\n        }\r\n    ],\r\n    \"virtualAccountTrxType\": \"1\",\r\n    \"feeAmount\": {\r\n        \"value\": \"0.00\",\r\n        \"currency\": \"IDR\"\r\n    },\r\n    \"expiredDate\": \"2025-03-29T23:59:59-07:00\",\r\n    \"additionalInfo\": {\r\n        \"deviceId\": \"12345679237\",\r\n        \"channel\": \"mobilephone\",\r\n        \"paymentType\": \"MandiriVA\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/v1.0/transfer-va/update-va",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"v1.0",
+								"transfer-va",
+								"update-va"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs(\"/transfer-va/delete-va\");\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							},
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-EXTERNAL-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "X-IP-ADDRESS",
+								"value": "103.255.243.34",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"partnerServiceId\": \"  {{mid}}\",\r\n    \"customerNo\": \"12345678901234567890\",\r\n    \"virtualAccountNo\": \"08889912345678901234567890\",\r\n    \"trxId\": \"{{requestId}}\",\r\n    \"additionalInfo\": {}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/v1.0/transfer-va/update-va",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"v1.0",
+								"transfer-va",
+								"update-va"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Virtual Account",
+			"item": [
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"{{requestId}}\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"MaybankVA\",\r\n    \"amount\": \"15000\",\r\n    \"productName\": \"Mouse\",\r\n    \"payer\": \"Paylabs\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/va/create",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"va",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Static VA",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"StaticBCAVA\",\r\n    \"payer\": \"Paylabs\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/staticva/create",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"staticva",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Inquiry",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"20240610184359671\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"MaybankVA\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/va/query",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"va",
+								"query"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "QRIS SNAP",
+			"item": [
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs(\"/qr/qr-mpm-generate\");\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							},
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-EXTERNAL-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "X-IP-ADDRESS",
+								"value": "192.168.1.1",
+								"type": "text"
+							},
+							{
+								"key": "CHANNEL-ID",
+								"value": "95221",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"partnerReferenceNo\": \"{{requestId}}\",\r\n    \"amount\": {\r\n        \"currency\": \"IDR\",\r\n        \"value\": \"25000\"\r\n    },\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"additionalInfo\": {\r\n        \"notifyUrl\": \"https://webhook.site/4a045e0a-1fc8-4ba3-ba30-53443227df43\",\r\n        \"payer\": \"Okta\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/v1.0/qr/qr-mpm-generate",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"v1.0",
+								"qr",
+								"qr-mpm-generate"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json;charset=utf-8",
+										"type": "text"
+									},
+									{
+										"key": "X-TIMESTAMP",
+										"value": "2025-08-28T10:15:09+07:00",
+										"type": "text"
+									},
+									{
+										"key": "X-SIGNATURE",
+										"value": "Ia8WnmDWWCILMDvtSalMEFcqqeVn1C+Hcxa2yjJhf4Z3bsBNlufQeMqQQ8IoqE6GKD7QlkB55xtfyjEOP7Ni6tGr4GmZCFQwYsiBEJr3oQkNve1kpe3ivML/Wh8LI3VfIDJS088ssmUFHviu2G8ptlULQQ7HHrlixu5gU12NDtsCuMzohQLNNJ3u01u5rtC/xYe8ZVBnxmGV00dMgAnlUxCYf3eSxmEwGSbpUOBubC7AkxAighWK5+9BwvsJrhIjoTVYiGWjw30FwXilsWZwC00Rasss2hqeQpX6DgCvuAGPiEOMCD1119d/sLlddvSrMkOoth0jw51yKUPtsfMwdg==",
+										"type": "text"
+									},
+									{
+										"key": "X-PARTNER-ID",
+										"value": "010002",
+										"type": "text"
+									},
+									{
+										"key": "X-EXTERNAL-ID",
+										"value": "20250828171509811",
+										"type": "text"
+									},
+									{
+										"key": "X-IP-ADDRESS",
+										"value": "192.168.1.1",
+										"type": "text"
+									},
+									{
+										"key": "CHANNEL-ID",
+										"value": "95221",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"amount\": {\r\n        \"currency\": \"IDR\",\r\n        \"value\": \"15000.00\"\r\n    },\r\n    \"merchantId\": \"010002\",\r\n    \"additionalInfo\": {\r\n        \"notifyUrl\": \"https://webhook.site/1f8ad0c2-ffb7-4d2c-894c-0ad7497a4681\",\r\n        \"payer\": \"tester\"\r\n    },\r\n    \"partnerReferenceNo\": \"20250828171509811\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/v1.0/qr/qr-mpm-generate",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"v1.0",
+										"qr",
+										"qr-mpm-generate"
+									]
+								}
+							},
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json",
+									"description": "",
+									"type": "text"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"responseCode\": \"2004700\",\n    \"responseMessage\": \"Successful\",\n    \"referenceNo\": \"2025082800200000035\",\n    \"partnerReferenceNo\": \"20250828171509811\",\n    \"qrContent\": \"MOCK-QRIS:2025082800200000035\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Query",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs(\"/qr/qr-mpm-query\");\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							},
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-EXTERNAL-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "X-IP-ADDRESS",
+								"value": "127.0.0.1",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"originalReferenceNo\": \"{{requestId}}\",\r\n    \"originalPartnerReferenceNo\": \"20250519164223055\",\r\n    \"serviceCode\": \"51\",\r\n    \"merchantId\": \"{{mid}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/v1.0/qr/qr-mpm-query",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"v1.0",
+								"qr",
+								"qr-mpm-query"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "QRIS",
+			"item": [
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"{{requestId}}\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"QRIS\",\r\n    \"amount\": \"10000.00\",\r\n    \"productName\": \"Test\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/qris/create",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"qris",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Inquiry",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"20240610202036114\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"QRIS\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/qris/query",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"qris",
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"20240610203211999\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"platformTradeNo\": \"2024061036600000021\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/qris/cancel",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"qris",
+								"cancel"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refund",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"merchantTradeNo\": \"{{requestId}}\",\r\n    \"paymentType\": \"QRIS\",\r\n    \"amount\": \"15000.00\",\r\n    \"refundAmount\": \"15000.00\",\r\n    \"merchantRefundNo\": \"20240610220628947\",\r\n    \"platformRefundNo\": \"2024061036600000043\",\r\n    \"reason\": \"test\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/qris/refund",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"qris",
+								"refund"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "E-Money",
+			"item": [
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"{{requestId}}\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"SHOPEEBALANCE\",\r\n    \"amount\": \"15000.00\",\r\n    \"productName\": \"Test\",\r\n    \"paymentParams\": {\r\n        \"redirectUrl\": \"http://google.com\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/ewallet/create",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"ewallet",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Inquiry",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"20240610220628947\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"SHOPEEBALANCE\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/ewallet/query",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"ewallet",
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refund",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"merchantTradeNo\": \"{{requestId}}\",\r\n    \"paymentType\": \"SHOPEEBALANCE\",\r\n    \"amount\": \"15000.00\",\r\n    \"refundAmount\": \"15000.00\",\r\n    \"merchantRefundNo\": \"20240610220628947\",\r\n    \"platformRefundNo\": \"2024061036600000043\",\r\n    \"reason\": \"test\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/ewallet/refund",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"ewallet",
+								"refund"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refund Query",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"20240610222824823\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"SHOPEEBALANCE\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/ewallet/refundQuery",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"ewallet",
+								"refundQuery"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Credit Card",
+			"item": [
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"{{requestId}}\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"CreditCard\",\r\n    \"amount\": \"15000\",\r\n    \"productName\": \"Test\",\r\n    \"paymentParams\": {\r\n        \"redirectUrl\": \"http://google.com\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/cc/create",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"cc",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Inquiry",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"20240611165026967\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"CreditCard\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/cc/query",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"cc",
+								"query"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "E-Credit",
+			"item": [
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"{{requestId}}\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"Indodana\",\r\n    \"amount\": \"15000.00\",\r\n    \"productName\": \"Test\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/dd/create",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"dd",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Inquiry",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"20240611165803999\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"Indodana\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/dd/query",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"dd",
+								"query"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "OTC",
+			"item": [
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"{{requestId}}\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"Indomaret\",\r\n    \"amount\": \"15000.00\",\r\n    \"productName\": \"Test\",\r\n    \"payer\": \"test\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/store/create",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"store",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Inquiry",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"20240611170002550\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"Indomaret\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/store/query",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"store",
+								"query"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "H5",
+			"item": [
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+									"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+									"    hitAPIPaylabs();\r",
+									"} else {\r",
+									"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-REQUEST-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchantId\": \"{{mid}}\",\r\n    \"merchantTradeNo\": \"{{requestId}}\",\r\n    \"requestId\": \"{{requestId}}\",\r\n    \"paymentType\": \"Indomaret\",\r\n    \"amount\": \"10200\",\r\n    \"phoneNumber\": \"6281234567890\",\r\n    \"productName\": \"apple\",\r\n    \"redirectUrl\": \"https://www.google.com\",\r\n    \"lang\": \"en\",\r\n    \"payer\": \"test\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/payment/{{version}}/h5/createLink",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"payment",
+								"{{version}}",
+								"h5",
+								"createLink"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					"var Header = require('postman-collection').Header;\r",
+					"\r",
+					"// Function to initialize and use the RSA library\r",
+					"function hitAPIPaylabs(customPath = '') {\r",
+					"    // Initialize navigator and window objects required by jsrsasign\r",
+					"    var navigator = {};\r",
+					"    var window = {};\r",
+					"\r",
+					"    const private_key = `-----BEGIN RSA PRIVATE KEY-----\r",
+					"${pm.variables.get('privateKey')}\r",
+					"-----END RSA PRIVATE KEY-----`;\r",
+					"console.log(private_key);\r",
+					"\r",
+					"    let now = new Date();\r",
+					"    now.setHours(now.getHours()+7)\r",
+					"    now.setSeconds(now.getSeconds()-5)\r",
+					"    let milliseconds = now.toISOString().split('.')[1].slice(0, 3);\r",
+					"    let timestamp = now.toISOString().split('.')[0]+\".\"+milliseconds+\"+07:00\";\r",
+					"\r",
+					"    let year = now.getFullYear();\r",
+					"    let month = String(now.getMonth() + 1).padStart(2, '0'); // Months are zero-based\r",
+					"    let day = String(now.getDate()).padStart(2, '0');\r",
+					"    let hours = String(now.getHours()).padStart(2, '0');\r",
+					"    let minutes = String(now.getMinutes()).padStart(2, '0');\r",
+					"    let seconds = String(now.getSeconds()).padStart(2, '0');\r",
+					"\r",
+					"    let requestId = `${year}${month}${day}${hours}${minutes}${seconds}${milliseconds}`;\r",
+					"\r",
+					"    pm.environment.set(\"timestamp\", timestamp);\r",
+					"\r",
+					"    pm.environment.set(\"requestId\", requestId);\r",
+					"    const requestIdSnap = Math.floor(Math.random() * (99999999 - 11111111) + 11111111).toString();\r",
+					"    pm.environment.set(\"requestIdSnap\", requestIdSnap);\r",
+					"\r",
+					"    var rsaLibScript = pm.globals.get(\"rsaLibrary\");\r",
+					"    \r",
+					"    if (rsaLibScript) {\r",
+					"        eval(rsaLibScript);\r",
+					"\r",
+					"        if (typeof KJUR !== 'undefined') {\r",
+					"            var rawBody = pm.request.body.raw;\r",
+					"            var requestBody = pm.variables.replaceIn(rawBody); // Replace variables with actual values\r",
+					"            var requestBodyOneLine = JSON.stringify(JSON.parse(requestBody));\r",
+					"            console.log(requestBodyOneLine);\r",
+					"            let version = pm.variables.get(\"version\");\r",
+					"            var path = customPath == '' ? pm.request.url.getPath() : customPath;\r",
+					"            path = path.replace(\"{{version}}\", version);\r",
+					"            \r",
+					"            var shaJson = KJUR.crypto.Util.sha256(requestBodyOneLine).toLowerCase();\r",
+					"            var signatureBefore = \"POST:\" + path + \":\" + shaJson + \":\" + timestamp;\r",
+					"            console.log(\"String to Sign: \" + signatureBefore);\r",
+					"\r",
+					"            try {\r",
+					"                var signatureLib = new KJUR.crypto.Signature({ \"alg\": \"SHA256withRSA\" });\r",
+					"                signatureLib.init(private_key);\r",
+					"                signatureLib.updateString(signatureBefore);\r",
+					"\r",
+					"                var signatureHash = hex2b64(signatureLib.sign());\r",
+					"\r",
+					"                console.log(\"Signature: \" + signatureHash);\r",
+					"                pm.environment.set(\"signature\", signatureHash);\r",
+					"            } catch (e) {\r",
+					"                console.error(\"Error initializing or signing: \", e);\r",
+					"            }\r",
+					"        } else {\r",
+					"            console.error('KJUR library is not loaded');\r",
+					"        }\r",
+					"    } else {\r",
+					"        console.error(\"RSA library script is not available in globals.\");\r",
+					"    }\r",
+					"}\r",
+					"\r",
+					"pm.globals.set(\"hitAPIPaylabs\", hitAPIPaylabs.toString());\r",
+					"pm.globals.unset(\"rsaLibrary\");\r",
+					"// Load RSA library if not already loaded\r",
+					"if (!pm.globals.has(\"rsaLibrary\")) {\r",
+					"    pm.sendRequest(\"https://kjur.github.io/jsrsasign/jsrsasign-latest-all-min.js\", function (err, res) {\r",
+					"        if (err) {\r",
+					"            console.log(err);\r",
+					"        } else {\r",
+					"            pm.globals.set(\"rsaLibrary\", res.text());\r",
+					"            console.log(\"RSA library loaded and saved to globals.\");\r",
+					"            eval(pm.globals.get(\"hitAPIPaylabs\")); // Evaluate the function after library is loaded\r",
+					"        }\r",
+					"    });\r",
+					"} else {\r",
+					"    console.log(\"RSA library already loaded in globals.\");\r",
+					"    eval(pm.globals.get(\"hitAPIPaylabs\")); // Evaluate the function immediately if the library is already loaded\r",
+					"}\r",
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "privateKey",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "version",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "mid",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "timestamp",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "requestId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "signature",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "requestIdSnap",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "jsencrypt-lib",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,965 @@
+{
+	"info": {
+		"_postman_id": "7205deae-ee88-479f-8af9-5744c938dde2",
+		"name": "Paylabs API Disbursement",
+		"description": "Don't forget to setup Variables\n\n1. privateKey\n    \n2. mid",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31221519",
+		"_collection_link": "https://www.postman.com/cloudy-shuttle-759610/paylabs/collection/ra80s1d/paylabs-api-disbursement?action=share&source=collection_link&creator=31221519"
+	},
+	"item": [
+		{
+			"name": "1. Account Inquiry External",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+							"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+							"    hitAPIPaylabs();\r",
+							"} else {\r",
+							"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+							"}\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-TIMESTAMP",
+						"value": "{{timestamp}}",
+						"type": "text"
+					},
+					{
+						"key": "X-SIGNATURE",
+						"value": "{{signature}}",
+						"type": "text"
+					},
+					{
+						"key": "X-PARTNER-ID",
+						"value": "{{mid}}",
+						"type": "text"
+					},
+					{
+						"key": "X-EXTERNAL-ID",
+						"value": "{{requestId}}",
+						"type": "text"
+					},
+					{
+						"key": "ORIGIN",
+						"value": "www.paylabs.co.id",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json;charset=utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"partnerReferenceNo\": \"{{requestId}}\",\r\n    \"beneficiaryAccountNo\": \"628123456789\",\r\n    \"beneficiaryBankCode\": \"DANA\",\r\n    \"additionalInfo\": {\r\n        \"remitType\": \"wallet\",\r\n        \"amount\": 20000\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api-pay/snap/{{version}}/account-inquiry-external",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api-pay",
+						"snap",
+						"{{version}}",
+						"account-inquiry-external"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-EXTERNAL-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "ORIGIN",
+								"value": "www.paylabs.co.id",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"partnerReferenceNo\": \"{{requestId}}\",\r\n    \"beneficiaryAccountNo\": \"628123456789\",\r\n    \"beneficiaryBankCode\": \"014\",\r\n    \"additionalInfo\": {\r\n        \"remitType\": \"bank\",\r\n        \"amount\": 20000\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api-pay/snap/{{version}}/account-inquiry-external",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api-pay",
+								"snap",
+								"{{version}}",
+								"account-inquiry-external"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 19 Jun 2024 08:23:49 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						},
+						{
+							"key": "Content-Length",
+							"value": "318"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Server",
+							"value": "nginx"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Vary",
+							"value": "Access-Control-Request-Method"
+						},
+						{
+							"key": "Vary",
+							"value": "Access-Control-Request-Headers"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "X-TIMESTAMP",
+							"value": "2024-06-19T08:23:49.552Z"
+						},
+						{
+							"key": "X-SIGNATURE",
+							"value": "K7smVq4RtTLr86QWmCUmQJkYF2ZehcSgvrMAwkFeMpZbe8w1CZD4TNmcG0aZke3QWqLBj62EiLbUypSjfnbLfGdsVrjAxAfRPPh8tglG2mWmpHkN6Dth+ICp4lvkAnAaAReWFNAxc5jRCl+T6BSIe2CGI2XTCFnYBb+Tx4+l/kFLXYGtoqVapjSbeHX1AbqBuxbsj7NGTZOFDdoHWqd0hIaRyWs5KtGa4V4n4JMxq5r/+ozYuXE62OCzZ/9Z8yYg0S3gABvPSeaxeKjQ/UMjqIzzsod57YfAL/WoGMrvBqfLiO/++m/zMfiwH5OcXZHt7QLdUXKHkkOtJrui5Lguqg=="
+						},
+						{
+							"key": "Last-Modified",
+							"value": "Wednesday, 19-Jun-2024 08:23:49 GMT"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"beneficiaryAccountNo\": \"628123456789\",\n    \"beneficiaryAccountName\": \"628123456789\",\n    \"referenceNo\": \"2024061936690000013\",\n    \"beneficiaryBankName\": \"BANK BCA\",\n    \"partnerReferenceNo\": \"20240619222338875\",\n    \"currency\": \"Rp\",\n    \"beneficiaryBankCode\": \"014\",\n    \"responseMessage\": \"Request has been processed successfully\",\n    \"responseCode\": \"2001600\"\n}"
+				}
+			]
+		},
+		{
+			"name": "2. Transfer Interbank",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+							"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+							"    hitAPIPaylabs();\r",
+							"} else {\r",
+							"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+							"}\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-TIMESTAMP",
+						"value": "{{timestamp}}",
+						"type": "text"
+					},
+					{
+						"key": "X-SIGNATURE",
+						"value": "{{signature}}",
+						"type": "text"
+					},
+					{
+						"key": "X-PARTNER-ID",
+						"value": "{{mid}}",
+						"type": "text"
+					},
+					{
+						"key": "X-EXTERNAL-ID",
+						"value": "{{requestId}}",
+						"type": "text"
+					},
+					{
+						"key": "ORIGIN",
+						"value": "www.paylabs.co.id",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json;charset=utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"partnerReferenceNo\": \"{{requestId}}\",\r\n    \"amount\": {\r\n        \"value\": 20000,\r\n        \"currency\": \"Rp\"\r\n    },\r\n    \"customerReference\": \"2024061936690000012\",\r\n    \"beneficiaryAccountNo\": \"628123456789\",\r\n    \"beneficiaryAccountName\": \"628123456789\",\r\n    \"beneficiaryBankCode\": \"DANA\",\r\n    \"notifyUrl\": \"https://webhook.site/callback.php\",\r\n    \"additionalInfo\": {\r\n        \"remitType\": \"wallet\"\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api-pay/snap/{{version}}/transfer-interbank",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api-pay",
+						"snap",
+						"{{version}}",
+						"transfer-interbank"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-EXTERNAL-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "ORIGIN",
+								"value": "www.paylabs.co.id",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"partnerReferenceNo\": \"{{requestId}}\",\r\n    \"amount\": {\r\n        \"value\": 20000,\r\n        \"currency\": \"Rp\"\r\n    },\r\n    \"customerReference\": \"2024061936690000012\",\r\n    \"beneficiaryAccountNo\": \"628123456789\",\r\n    \"beneficiaryAccountName\": \"628123456789\",\r\n    \"beneficiaryBankCode\": \"014\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api-pay/snap/{{version}}/transfer-interbank",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api-pay",
+								"snap",
+								"{{version}}",
+								"transfer-interbank"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 19 Jun 2024 08:24:49 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						},
+						{
+							"key": "Content-Length",
+							"value": "297"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Server",
+							"value": "nginx"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Vary",
+							"value": "Access-Control-Request-Method"
+						},
+						{
+							"key": "Vary",
+							"value": "Access-Control-Request-Headers"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "X-TIMESTAMP",
+							"value": "2024-06-19T08:24:49.334Z"
+						},
+						{
+							"key": "X-SIGNATURE",
+							"value": "L5jXuyTSHKaEnEwymjZDH4bDrFj9qb/xm7+S2KtWeUeIFiBS0zfV9GKEoukhTzc8htE0xTDSKpHX9FUcypiH6YXT7SVkj0HPgiD0vq9BA1eCM+mqM+CqP/r03B1ln0etg1qsXjRzLpRyPpj/Nxwd57e7afn7o6H/vfLw4Vu0Hz5kBzNFWNmdBF2gyZvqPouT235MfyfvzIptWothW94/pgBgzYwJ1/Og8vVMwfg968uNngyIwrXQOCGvsGwBGJ9WEJxB96gqxhf7kfsxCH+Q9UnZLkaCOcoWisu+OyE196jM+5jJ8hpCTYbcGXP9/cMVh9ZZtSOYbXqL5UK2y7rQDA=="
+						},
+						{
+							"key": "Last-Modified",
+							"value": "Wednesday, 19-Jun-2024 08:24:49 GMT"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"beneficiaryAccountNo\": \"628123456789\",\n    \"amount\": {\n        \"currency\": \"Rp\",\n        \"value\": 20000\n    },\n    \"referenceNo\": \"2024061936690000012\",\n    \"partnerReferenceNo\": \"20240619222440124\",\n    \"beneficiaryBankCode\": \"014\",\n    \"responseMessage\": \"Request has been processed successfully\",\n    \"sourceAccountNo\": \"010366\",\n    \"responseCode\": \"2001800\"\n}"
+				}
+			]
+		},
+		{
+			"name": "3. Transfer Status",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+							"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+							"    hitAPIPaylabs();\r",
+							"} else {\r",
+							"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+							"}\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-TIMESTAMP",
+						"value": "{{timestamp}}",
+						"type": "text"
+					},
+					{
+						"key": "X-SIGNATURE",
+						"value": "{{signature}}",
+						"type": "text"
+					},
+					{
+						"key": "X-PARTNER-ID",
+						"value": "{{mid}}",
+						"type": "text"
+					},
+					{
+						"key": "X-EXTERNAL-ID",
+						"value": "{{requestId}}",
+						"type": "text"
+					},
+					{
+						"key": "ORIGIN",
+						"value": "www.paylabs.co.id",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json;charset=utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"originalPartnerReferenceNo\": \"20240619222440124\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api-pay/snap/{{version}}/transfer/status",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api-pay",
+						"snap",
+						"{{version}}",
+						"transfer",
+						"status"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-EXTERNAL-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "ORIGIN",
+								"value": "www.paylabs.co.id",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"originalPartnerReferenceNo\": \"20240619222440124\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api-pay/snap/{{version}}/transfer/status",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api-pay",
+								"snap",
+								"{{version}}",
+								"transfer",
+								"status"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 19 Jun 2024 08:28:10 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						},
+						{
+							"key": "Content-Length",
+							"value": "454"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Server",
+							"value": "nginx"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Vary",
+							"value": "Access-Control-Request-Method"
+						},
+						{
+							"key": "Vary",
+							"value": "Access-Control-Request-Headers"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "X-TIMESTAMP",
+							"value": "2024-06-19T08:28:10.746Z"
+						},
+						{
+							"key": "X-SIGNATURE",
+							"value": "YmEeVx7E0HUK+GQKeqZsaY+wCyaC6pe71PqPnJfQb7JBgoWq8Xrh8y8aDwOUYLBQdNrmbd6gcG2lWpfgph68KCLkPJjLRsIBzqhlUnlaHHQ5bOrVgDedqp4vNCtiwZc8E5AdaaawIFLSFBDQylgedDpmc7lXdxBY7rxFQ3gx83doLAzAR2eX17Udp5d4SJV4+qzLiwTPoRoYhUawtMePP5VTGFCugCrPbBW5MiN+2Q4fcKnBIDImuWGqIGRSm4t5bsmgzJEHrKTocYKXmzmMIOpq+ZbdBHFye94mVVlCKVJ8vCuGllsgnxCQc05Wy104Wq7l9c8XVyCGNkNlyzor9A=="
+						},
+						{
+							"key": "Last-Modified",
+							"value": "Wednesday, 19-Jun-2024 08:28:10 GMT"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"beneficiaryAccountNo\": \"628123456789\",\n    \"amount\": {\n        \"currency\": \"Rp\",\n        \"value\": 20000\n    },\n    \"originalReferenceNo\": \"2024061936690000012\",\n    \"referenceNumber\": \"20240619222440124\",\n    \"originalExternalId\": \"20240619222440124\",\n    \"serviceCode\": \"18\",\n    \"latestTransactionStatus\": \"00\",\n    \"transactionStatusDesc\": \"Successful\",\n    \"originalPartnerReferenceNo\": \"20240619222440124\",\n    \"responseMessage\": \"Request has been processed successfully\",\n    \"sourceAccountNo\": \"010366\",\n    \"responseCode\": \"2003600\"\n}"
+				}
+			]
+		},
+		{
+			"name": "4. Balance Inquiry",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"if (pm.globals.has(\"hitAPIPaylabs\")) {\r",
+							"    eval(pm.globals.get(\"hitAPIPaylabs\"));\r",
+							"    hitAPIPaylabs();\r",
+							"} else {\r",
+							"    console.error(\"hitAPIPaylabs function is not available in globals.\");\r",
+							"}\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-TIMESTAMP",
+						"value": "{{timestamp}}",
+						"type": "text"
+					},
+					{
+						"key": "X-SIGNATURE",
+						"value": "{{signature}}",
+						"type": "text"
+					},
+					{
+						"key": "X-PARTNER-ID",
+						"value": "{{mid}}",
+						"type": "text"
+					},
+					{
+						"key": "X-EXTERNAL-ID",
+						"value": "{{requestId}}",
+						"type": "text"
+					},
+					{
+						"key": "ORIGIN",
+						"value": "www.paylabs.co.id",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json;charset=utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"partnerReferenceNo\": \"{{requestId}}\",\r\n    \"accountNo\": \"010366\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api-pay/snap/{{version}}/balance-inquiry",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api-pay",
+						"snap",
+						"{{version}}",
+						"balance-inquiry"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-TIMESTAMP",
+								"value": "{{timestamp}}",
+								"type": "text"
+							},
+							{
+								"key": "X-SIGNATURE",
+								"value": "{{signature}}",
+								"type": "text"
+							},
+							{
+								"key": "X-PARTNER-ID",
+								"value": "{{mid}}",
+								"type": "text"
+							},
+							{
+								"key": "X-EXTERNAL-ID",
+								"value": "{{requestId}}",
+								"type": "text"
+							},
+							{
+								"key": "ORIGIN",
+								"value": "www.paylabs.co.id",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json;charset=utf-8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"partnerReferenceNo\": \"{{requestId}}\",\r\n    \"accountNo\": \"010366\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api-pay/snap/{{version}}/balance-inquiry",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api-pay",
+								"snap",
+								"{{version}}",
+								"balance-inquiry"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 19 Jun 2024 08:31:01 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						},
+						{
+							"key": "Content-Length",
+							"value": "607"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Server",
+							"value": "nginx"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Vary",
+							"value": "Access-Control-Request-Method"
+						},
+						{
+							"key": "Vary",
+							"value": "Access-Control-Request-Headers"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "X-TIMESTAMP",
+							"value": "2024-06-19T08:31:01.904Z"
+						},
+						{
+							"key": "X-SIGNATURE",
+							"value": "E/V4nPcLtQvvf6s6dIfRZzocrh5xmIpLVtINADfYsRkoWlgwQFIXfGiJwA9K2iWBXHZKBUqEL12WGpo0Wa/vghxNakmZHHyzs3n/bmBL/LNIQ7Bh1rJcyhGS1Gqo5VMw1dwDHG+jr2caxH9BJDP7WvJonMJR+RDaVZgkstmLEcevn8E2bFTxZyvsAxZxjF/Tzoc5fN7ZwUujWi70PG6QOEzoDdCto41mmlfumgiaGGvJAPL6iYTqey002qhMFIayMQznABq1mKnjuGDhHXQCzkm8xHFMkuiPx4zBIZ5ghsh60ahV/cJePVdaDf2tGzITAD2X6jXGSa9XjD468d1meg=="
+						},
+						{
+							"key": "Last-Modified",
+							"value": "Wednesday, 19-Jun-2024 08:31:01 GMT"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"referenceNo\": \"2024061936690000014\",\n    \"accountNo\": \"2310270000010366\",\n    \"name\": \"PT Maxgox 2\",\n    \"partnerReferenceNo\": \"20240619223053356\",\n    \"responseMessage\": \"Request has been processed successfully\",\n    \"accountInfos\": {\n        \"amount\": {\n            \"value\": 0,\n            \"currency\": \"Rp\"\n        },\n        \"holdAmount\": {\n            \"value\": 25220,\n            \"currency\": \"Rp\"\n        },\n        \"floatAmount\": {\n            \"value\": 0,\n            \"currency\": \"Rp\"\n        },\n        \"ledgerBalance\": {\n            \"value\": -363635471.13,\n            \"currency\": \"Rp\"\n        },\n        \"availableBalance\": {\n            \"value\": 99785060,\n            \"currency\": \"Rp\"\n        },\n        \"currentMultilateralLimit\": {\n            \"value\": 0,\n            \"currency\": \"Rp\"\n        },\n        \"status\": \"Available\",\n        \"balanceType\": \"Cash\",\n        \"registrationStatusCode\": \"registered\"\n    },\n    \"responseCode\": \"2001100\"\n}"
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					"var Header = require('postman-collection').Header;\r",
+					"\r",
+					"// Function to initialize and use the RSA library\r",
+					"function hitAPIPaylabs(customPath = '') {\r",
+					"    // Initialize navigator and window objects required by jsrsasign\r",
+					"    var navigator = {};\r",
+					"    var window = {};\r",
+					"\r",
+					"    const private_key = `-----BEGIN RSA PRIVATE KEY-----\r",
+					"${pm.variables.get('privateKey')}\r",
+					"-----END RSA PRIVATE KEY-----`;\r",
+					"// console.log(private_key);\r",
+					"\r",
+					"    let now = new Date();\r",
+					"    now.setHours(now.getHours()+7)\r",
+					"    now.setSeconds(now.getSeconds()-5)\r",
+					"    let milliseconds = now.toISOString().split('.')[1].slice(0, 3);\r",
+					"    let timestamp = now.toISOString().split('.')[0]+\".\"+milliseconds+\"+07:00\";\r",
+					"    console.log(timestamp);\r",
+					"\r",
+					"    let year = now.getFullYear();\r",
+					"    let month = String(now.getMonth() + 1).padStart(2, '0'); // Months are zero-based\r",
+					"    let day = String(now.getDate()).padStart(2, '0');\r",
+					"    let hours = String(now.getHours()).padStart(2, '0');\r",
+					"    let minutes = String(now.getMinutes()).padStart(2, '0');\r",
+					"    let seconds = String(now.getSeconds()).padStart(2, '0');\r",
+					"\r",
+					"    let requestId = `${year}${month}${day}${hours}${minutes}${seconds}${milliseconds}`;\r",
+					"\r",
+					"    pm.environment.set(\"timestamp\", timestamp);\r",
+					"    pm.environment.set(\"requestId\", requestId);\r",
+					"\r",
+					"    var rsaLibScript = pm.globals.get(\"rsaLibrary\");\r",
+					"    \r",
+					"    if (rsaLibScript) {\r",
+					"        eval(rsaLibScript);\r",
+					"\r",
+					"        if (typeof KJUR !== 'undefined') {\r",
+					"            var rawBody = pm.request.body.raw;\r",
+					"            var requestBody = pm.variables.replaceIn(rawBody); // Replace variables with actual values\r",
+					"            // var requestBodyOneLine = JSON.stringify(JSON.parse(requestBody));\r",
+					"            console.log(requestBody);\r",
+					"            let version = pm.variables.get(\"version\");\r",
+					"            var path = customPath == '' ? pm.request.url.getPath() : customPath;\r",
+					"            path = path.replace(\"{{version}}\", version);\r",
+					"            \r",
+					"            var shaJson = KJUR.crypto.Util.sha256(requestBody).toLowerCase();\r",
+					"            var signatureBefore = \"POST:\" + path + \":\" + shaJson + \":\" + timestamp;\r",
+					"            console.log(\"String to Sign: \" + signatureBefore);\r",
+					"\r",
+					"            try {\r",
+					"                var signatureLib = new KJUR.crypto.Signature({ \"alg\": \"SHA256withRSA\" });\r",
+					"                signatureLib.init(private_key);\r",
+					"                signatureLib.updateString(signatureBefore);\r",
+					"\r",
+					"                var signatureHash = hex2b64(signatureLib.sign());\r",
+					"\r",
+					"                console.log(\"Signature: \" + signatureHash);\r",
+					"                pm.environment.set(\"signature\", signatureHash);\r",
+					"            } catch (e) {\r",
+					"                console.error(\"Error initializing or signing: \", e);\r",
+					"            }\r",
+					"        } else {\r",
+					"            console.error('KJUR library is not loaded');\r",
+					"        }\r",
+					"    } else {\r",
+					"        console.error(\"RSA library script is not available in globals.\");\r",
+					"    }\r",
+					"}\r",
+					"\r",
+					"pm.globals.set(\"hitAPIPaylabs\", hitAPIPaylabs.toString());\r",
+					"\r",
+					"// Load RSA library if not already loaded\r",
+					"if (!pm.globals.has(\"rsaLibrary\")) {\r",
+					"    pm.sendRequest(\"https://kjur.github.io/jsrsasign/jsrsasign-latest-all-min.js\", function (err, res) {\r",
+					"        if (err) {\r",
+					"            console.log(err);\r",
+					"        } else {\r",
+					"            pm.globals.set(\"rsaLibrary\", res.text());\r",
+					"            console.log(\"RSA library loaded and saved to globals.\");\r",
+					"            eval(pm.globals.get(\"hitAPIPaylabs\")); // Evaluate the function after library is loaded\r",
+					"        }\r",
+					"    });\r",
+					"} else {\r",
+					"    console.log(\"RSA library already loaded in globals.\");\r",
+					"    eval(pm.globals.get(\"hitAPIPaylabs\")); // Evaluate the function immediately if the library is already loaded\r",
+					"}\r",
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "privateKey",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "version",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "mid",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "timestamp",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "requestId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "signature",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "jsencrypt-lib",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

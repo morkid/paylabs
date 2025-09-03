@@ -6,3 +6,4 @@
 !lib/
 !payload/
 !*.md
+!*.postman_collection.json
