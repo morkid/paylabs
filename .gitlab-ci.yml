@@ -16,3 +16,7 @@ unit-testing:
     - CGO_ENABLED=1 go test -v -cover -coverprofile cover.txt ./...
     - go tool cover -func cover.txt
   when: on_success
+  artifacts:
+    paths:
+      - cover.txt
+    expire_in: 1 week
