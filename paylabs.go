@@ -84,8 +84,8 @@ func (p *Paylabs) request(path string, body any) (res *http.Response, err error)
 		req.Header.Add("Content-type", "application/json;charset=utf-8")
 		req.Header.Add("X-Request-ID", requestID.String())
 		req.Header.Add("X-Partner-ID", p.Config.PartnerID)
-		req.Header.Add("X-Timestamp", date.Format(time.RFC3339))
-		req.Header.Add("X-Signature", p.signature(req.Method, req.URL.Path, body, date))
+		req.Header.Add("X-Timestamp", date.Format(time.RFC3339Nano))
+		req.Header.Add("X-Signature", p.signature(req.Method, req.URL.Path, out, date))
 
 		res, err = p.client().Do(req)
 	}
@@ -101,7 +101,7 @@ func (p *Paylabs) signature(method, path string, body any, date time.Time) strin
 			method,
 			path,
 			internal.SHA256Hex(string(jsonBody)),
-			date.Format(time.RFC3339),
+			date.Format(time.RFC3339Nano),
 		}
 		strSign, err := internal.SHA256WithRSA(
 			p.Config.PrivateKey, strings.Join(forms, ":"))

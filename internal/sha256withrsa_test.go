@@ -6,7 +6,7 @@ import (
 )
 
 func TestSHA256WithRSA(t *testing.T) {
-	output, err := SHA256WithRSA(PRIVATEKEY, "hello world")
+	output, err := SHA256WithRSA(RSAKEY, "hello world")
 	if err != nil {
 		t.Error(err)
 		t.FailNow()

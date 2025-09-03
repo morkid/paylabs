@@ -71,6 +71,9 @@ func (t *transport) RoundTrip(req *http.Request) (res *http.Response, err error)
 
 	if t.HttpConfig.LogEnabled {
 		t.Log("[HTTP] >>", req.Method, uri)
+		for k, v := range req.Header {
+			t.Log("[HTTP] >>", k+":", strings.Join(v, ","))
+		}
 
 		if t.HttpConfig.LogResponseBodyEnabled && req.Body != nil {
 			bodyBytes, err := io.ReadAll(req.Body)

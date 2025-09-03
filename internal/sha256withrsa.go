@@ -11,12 +11,24 @@ import (
 	"errors"
 )
 
+var blockTypes = map[string]func([]byte) (any, error){
+	"RSA PRIVATE KEY": func(b []byte) (any, error) {
+		return x509.ParsePKCS1PrivateKey(b)
+	},
+	"PRIVATE KEY": x509.ParsePKCS8PrivateKey,
+}
+
 func SHA256WithRSA(privateKey, input string) (output string, err error) {
 	var key *rsa.PrivateKey
 	var block *pem.Block
 	var parsedKey any
 	block, _ = pem.Decode([]byte(privateKey))
-	parsedKey, err = x509.ParsePKCS8PrivateKey(block.Bytes)
+	blockFunc, ok := blockTypes[block.Type]
+	err = errors.New("unsupported key type")
+
+	if ok {
+		parsedKey, err = blockFunc(block.Bytes)
+	}
 
 	if err == nil {
 		var ok bool
@@ -32,7 +44,7 @@ func SHA256WithRSA(privateKey, input string) (output string, err error) {
 		var signature []byte
 		signature, err = rsa.SignPKCS1v15(rand.Reader, key, crypto.SHA256, hashed[:])
 		if err == nil {
-			output = base64.RawStdEncoding.EncodeToString(signature)
+			output = base64.StdEncoding.EncodeToString(signature)
 		}
 	}
 
