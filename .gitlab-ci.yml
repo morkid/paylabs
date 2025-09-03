@@ -12,6 +12,7 @@ unit-testing:
   stage: test
   coverage: /^total:[^\d]+(\d+.\d+)\%/
   script:
+    - go mod tidy
     - CGO_ENABLED=1 go test -v -cover -coverprofile cover.txt ./...
     - go tool cover -func cover.txt
   when: on_success
