@@ -9,8 +9,6 @@ import (
 	"paylabs/lib"
 	"strings"
 	"time"
-
-	"github.com/google/uuid"
 )
 
 // Config configuration for the Paylabs SDK
@@ -61,8 +59,7 @@ func (p *Paylabs) ValidateSignature(signature, body string) error {
 	return internal.SHA256WithRSAValidate(p.Config.PublicKey, body, signature)
 }
 
-func (p *Paylabs) request(path string, body any) (res *http.Response, err error) {
-	requestID := uuid.New()
+func (p *Paylabs) request(path string, body any, requestID string) (res *http.Response, err error) {
 	date := time.Now()
 
 	var jsonBody []byte
@@ -76,7 +73,7 @@ func (p *Paylabs) request(path string, body any) (res *http.Response, err error)
 	}
 
 	if err == nil {
-		out["requestId"] = requestID.String()
+		out["requestId"] = requestID
 		out["merchantId"] = p.Config.PartnerID
 		jsonBody, err = json.Marshal(out)
 	}
@@ -88,7 +85,7 @@ func (p *Paylabs) request(path string, body any) (res *http.Response, err error)
 
 	if err == nil {
 		req.Header.Add("Content-type", "application/json;charset=utf-8")
-		req.Header.Add("X-Request-ID", requestID.String())
+		req.Header.Add("X-Request-ID", requestID)
 		req.Header.Add("X-Partner-ID", p.Config.PartnerID)
 		req.Header.Add("X-Timestamp", date.Format(time.RFC3339Nano))
 		req.Header.Add("X-Signature", p.signature(req.Method, req.URL.Path, out, date))

@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/gofiber/fiber/v2/utils"
+	"github.com/google/uuid"
 )
 
 func TestPaylabsQRIS(t *testing.T) {
@@ -65,7 +66,7 @@ func TestPaylabsQRIS(t *testing.T) {
 		},
 	})
 
-	res, err := pl.request("/payment/v2.1/qris/create", qris)
+	res, err := pl.request("/payment/v2.1/qris/create", qris, uuid.NewString())
 	utils.AssertEqual(t, nil, err)
 	utils.AssertEqual(t, 200, res.StatusCode)
 }
