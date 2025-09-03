@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"paylabs/internal"
 	"paylabs/lib"
 	"paylabs/payload"
 	"strings"
@@ -30,6 +31,7 @@ func TestPaylabsQRIS(t *testing.T) {
 	pl := New(Config{
 		BaseURL:    "https://sit-pay.paylabs.co.id",
 		PrivateKey: RSAKEY,
+		PublicKey:  PUBLIC_KEY,
 		PartnerID:  "010539",
 		HttpConfig: lib.HttpConfig{
 			Timeout:                20,
@@ -69,6 +71,12 @@ func TestPaylabsQRIS(t *testing.T) {
 	res, err := pl.request("/payment/v2.1/qris/create", qris, uuid.NewString())
 	utils.AssertEqual(t, nil, err)
 	utils.AssertEqual(t, 200, res.StatusCode)
+
+	signature, err := internal.SHA256WithRSA(RSAKEY, "hello world")
+	utils.AssertEqual(t, nil, err)
+
+	err = pl.ValidateSignature(signature, "hello world")
+	utils.AssertEqual(t, nil, err)
 }
 
 const RSAKEY = `-----BEGIN RSA PRIVATE KEY-----
@@ -98,4 +106,15 @@ i0UxEQKBgHovI+xx3QuexIMEPOQOpTh6zrUUdAhP0feKzfh0BAFOPH2mQhtjCHjm
 ruqmrVTqHhqfNEskf/R0IWkJemeoCan3nEVeuYNs/pz84SVbx7GgYl3b26femynw
 KlNNWyM/f++6rTHrLYLhmPqOQ3SHvJRqvi/jiiH0tpcHt2fszNT+
 -----END RSA PRIVATE KEY-----
+`
+
+const PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu8SjWZKwLmR06FsUQIDv
+nZ3jwjAWdbive2dF8vMtc3yVE5Yb3CdWRb0RTE1fohumgwkGqq4iu3K8WnQty/Rz
+B6Cdd//0dsjMPGunVfBxPDMKDvQVzfhcKQvW4ebPngd0A+sH73M5X8yhBTyiwXWK
+zKYMAInqXXXcsH3XN0/qDrCkfQQkb/KnebhWjhsjG5vGTgu8Oaa4a1C2yAP8Wi5A
+Yw1Wk6tYSrtxqGmYfnjSlrR9gY+fuCvxBVRbQzz0bkSyAex1vtzQUT11lWEU+rhr
+Un6tcP63jBGWUN7++vh1Wzb0yPjxK2WrT3VOAjtzlP+B06ebPcFJ0ng29zxBUsJA
+CQIDAQAB
+-----END PUBLIC KEY-----
 `
