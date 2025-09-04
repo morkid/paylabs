@@ -8,7 +8,7 @@ default:
       - /go
 
 unit-testing:
-  image: golang:1.24.3-bookworm
+  image: golang:1.25.1-bookworm
   stage: test
   coverage: /^total:[^\d]+(\d+.\d+)\%/
   script:

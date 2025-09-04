@@ -4,11 +4,15 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"paylabs/internal"
 	"paylabs/lib"
+	"paylabs/payload"
 	"strings"
 	"time"
+
+	"github.com/valyala/fasthttp"
 )
 
 // Config configuration for the Paylabs SDK
@@ -127,4 +131,47 @@ func (p *Paylabs) client() *http.Client {
 // New creates a new Paylabs instance with the provided configuration.
 func New(config Config) *Paylabs {
 	return &Paylabs{Config: config}
+}
+
+// PaylabsCallback processes a Paylabs callback request and validates its signature.
+// It supports both net/http and fasthttp request types.
+// Returns the parsed AsynchronousRequest payload, AsynchronousResponse to the callback, and any error encountered during processing.
+func PaylabsCallback[T *http.Request | *fasthttp.Request](config Config, req T) (data *payload.AsynchronousRequest, res payload.AsynchronousResponse, err error) {
+	pl := New(config)
+
+	var body []byte
+	var signature string
+	var requestID string
+
+	switch r := any(req).(type) {
+	case *http.Request:
+		body, _ = io.ReadAll(r.Body)
+		signature = r.Header.Get("X-Signature")
+		requestID = r.Header.Get("X-Request-ID")
+	case *fasthttp.Request:
+		body = r.Body()
+		signature = string(r.Header.Peek("X-Signature"))
+		requestID = string(r.Header.Peek("X-Request-ID"))
+	}
+
+	res.RequestID = requestID
+	res.MerchantID = config.PartnerID
+	res.ErrCode = "01"
+
+	err = pl.ValidateSignature(signature, string(body))
+	if err == nil {
+		// parse body
+		data = &payload.AsynchronousRequest{}
+		err = json.Unmarshal(body, data)
+	}
+
+	if err != nil {
+		res.ErrCodeDes = err.Error()
+	} else {
+		res.ErrCodeDes = "Success"
+		res.ErrCode = "00"
+		res.StoreID = data.StoreID
+	}
+
+	return
 }

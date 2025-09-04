@@ -5,12 +5,16 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"paylabs/internal"
 	"paylabs/lib"
 	"paylabs/payload"
+	"regexp"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/utils"
 	"github.com/google/uuid"
 )
@@ -32,7 +36,7 @@ func TestPaylabsQRIS(t *testing.T) {
 		BaseURL:    "https://sit-pay.paylabs.co.id",
 		PrivateKey: RSAKEY,
 		PublicKey:  PUBLIC_KEY,
-		PartnerID:  "010539",
+		PartnerID:  "000001",
 		HttpConfig: lib.HttpConfig{
 			Timeout:                20,
 			LogEnabled:             true,
@@ -118,3 +122,200 @@ Un6tcP63jBGWUN7++vh1Wzb0yPjxK2WrT3VOAjtzlP+B06ebPcFJ0ng29zxBUsJA
 CQIDAQAB
 -----END PUBLIC KEY-----
 `
+
+const PRIVATEKEY = `-----BEGIN PRIVATE KEY-----
+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC7xKNZkrAuZHTo
+WxRAgO+dnePCMBZ1uK97Z0Xy8y1zfJUTlhvcJ1ZFvRFMTV+iG6aDCQaqriK7crxa
+dC3L9HMHoJ13//R2yMw8a6dV8HE8MwoO9BXN+FwpC9bh5s+eB3QD6wfvczlfzKEF
+PKLBdYrMpgwAiepdddywfdc3T+oOsKR9BCRv8qd5uFaOGyMbm8ZOC7w5prhrULbI
+A/xaLkBjDVaTq1hKu3GoaZh+eNKWtH2Bj5+4K/EFVFtDPPRuRLIB7HW+3NBRPXWV
+YRT6uGtSfq1w/reMEZZQ3v76+HVbNvTI+PErZatPdU4CO3OU/4HTp5s9wUnSeDb3
+PEFSwkAJAgMBAAECggEABtJdEOsIZZcWvD5a3QESM4rB9JMkrcA49+XHn8z/8Lss
++1ovxu7S7pOw5jHFcLFKemZAjMDo2CCSAUNJSqil6TgHoI13Bz3CVcufd7rVkldU
+XTi29hW423DnrKtjDZ29tEq8rhFkmztm+ja6vwaTNV4u/3IDRsP6cZsQz5yip0fp
+sq1VRSUp26T76yJBwA17JoCqXUm9jt7KJsq8I9uDGx1BmWOERu5j7mhNTi91XPrV
+Bh01qQITWaCE+EKhlLPxbY+PLf5tEMch1WRVzYpXKpHzKvqpZVb/1PRzkzqPPWNi
+y54RDMbyHpxQcQroZg88qWrjz50NlmEqgy/PUlKU0QKBgQDgE+0PNhlOtsRxEdcz
+49F2KWpyvfyiNGdrwRDjps4pweD3OszeNEnBQqkzT3yYveKv4U/YHlVqVjEK80IS
+UJoHEQcTjKkRL6k5ysF/kkdlhWz4H01YOyjZgQGEsJtWL0RQpDXEpFLZGx6qFEL2
+1Mx2V8HmmkOQ3r9oJ8YWDqi9/QKBgQDWhID+YXn6YaqCO9fkN8PymrRU/hKAznld
+WaSdovZm/E89MdPeWonlNeGKp6VK5SnAn0GhuzJqVNZES0rJPku3JNQZ4ndec2D9
+RGxG02gFz4eTdWg4SXKqG9mM0WRGa9qJlhnefImILB7VPe0mhmTbB9OCsjxUe92y
+tdZzSeqB/QKBgHtJO1L1NvNiB68WW8tG+0YB/3lmIou0PXrB3OMEMcYzz+z2wyU2
+q6XTYXjDsQ/w2bpfQyjrd59sEMuvj5i4FCbzLWuKJrM3/+m2LsRb3UB0KsJRpqJ2
+2kDhg85XxP+kPfgIgTTSHGsrSrHVOArKhjxOiHayRZ59j95kk84q/piZAoGBAK+/
+Bt9hhMl40nS4CnvSpBpSXIN1VDtq7UtpcdAj/rMI6vI7rFRy4J6Esi8ige0GKlrB
+Hsgd0YQD1TdGaBLPksCMz6gVPa6H4GIeeIbeFE8OYwiQG75hjiuHfYg81GZNXlFy
+Q+dfKF4Dp48UmQIDAQXhN4vP8lVU1aDgEL2LRTERAoGAei8j7HHdC57EgwQ85A6l
+OHrOtRR0CE/R94rN+HQEAU48faZCG2MIeOau6qatVOoeGp80SyR/9HQhaQl6Z6gJ
+qfecRV65g2z+nPzhJVvHsaBiXdvbp96bKfAqU01bIz9/77qtMestguGY+o5DdIe8
+lGq+L+OKIfS2lwe3Z+zM1P4=
+-----END PRIVATE KEY-----
+`
+
+var BAD_PRIVATEKEY = `-----BEGIN PRIVATE KEY-----
+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDKkl6fq7QoMdfx
+5of1qfmPbj7RK++xP6criJwQRWOmiX+y9lwXVEkvoGoYJFmsnqscV1MvOLoUpO6Z
+kqdMRHzW+yWqGmUqP49TF3YVgvt1ui6lmIK0yQ30lzirI+FUAyozcXByj9+c/fNy
+pxnmLMH8umw08Foehpd7cS/1Pr6ItL8yn+qatkEbvKIw/HOILXYfvbVyOBf/zVvC
+ri7Bi2gsxe7HgufdoOaYEKPyVTnU++k98tOpBnzHlZ7Vow3r8R3xnvH5Tk6tXrm/
+hEqdWUgaQqN325CmZZVqsU+t8EazoNbtUWgq1kjaTd9bJYvABUKgzRLlMu13RPCD
+IscWG2J/AgMBAAECggEARpzhKS2UXlKJoQQoLqVyneHjOczj/9hdcJptNGrLwti5
+T+v6zBMQc+6qLQI21Cp3ISj7kUFn9BxOI/BwKvDQx6vCRFpxG1oOnvtVqUgAWdht
+vEG+hkBzgehY06dtO3ji9A2+EeE/JJ2NiFDhgU/myy882vNRpsRp95jMC+Q0TLh9
+XC6pCtIHBaidkiVy8zLL5tYtzdMAWcgMEUwe0OER//Gs0u0Ga4rwbTbAiF0/2H95
+yXDorRKkvTdP4GfeqX2CAudGoT8LMYmHwoO+F5c2IFrkswwNQipdcJHFiM1axn3l
+pS5gUyUMWlZjnseAeH3MKokmOl/R1qdoACHMl93gAQKBgQD6D04iZ3rz1AXvtOBq
+Asp87OXqys86pYPQsbLp8erPtwcXMnxYIKiUcyrf2InkUN7ytg9yZIJawead8s2q
+xH4hm1PGT5Ba4yWF7OKKlstlxekPCjut+jTznHTVdOUaoZkrsTsyAirNRWbW7vM7
+hJiaHQbjC876CDrABslcH5MyfwKBgQDPYkY3CGbWuYOhDQ7s1nbrPXccVYeoGrve
+OMtOWOmo40DyIi1xN84+LGRuA+w1wAFe6kqEqt4kJyTd3AMP4O2eNrNp32ZW2BO8
+04XOjlVXj1C/t60goL3gVeeDQnU4BIfL1PsFLtnywK0CSoVylBU7tmBwg0toUVde
+YRlBb//QAQKBgAGJpI5bmorzS9IMh7C/MaWRA1ztQFb4+5WF8ja0ESCT3IxM+CzG
+jqLTDnlv6HEp+iT975xhd9e9B4EDJDafnLLyNJKsnJOif/GR4la91KRckjFQe8t3
+FWpGFQXXAS2nvrxhC58kGkVG3voFYCOGjjWsZgVxZiVtdYcGw6g4XXxbAoGASexM
+/Rb4mXfdbM4b0N6N20K4r5fpWEnXR9pU1iOpfrMrFmSKcD4lPVJTpketrmc31d6M
+G4hQ0PBHGvJvAPz7lpcHEyk38KLrPjbkDoH79881SHGvu96wcEQO12IcKJCs20Kb
+C/jsZbS6twNbWEFi5DsZW2HhwlikXRcdio7i0AECgYEAuxoCywoXSxB4uIFv5sey
+B5Pq5jWuF+uf3AlfgFdyl0S5jbhmBm4Q/d/zNcOMUh2hlEJAyAobCZWIhNODkvM5
+C6eEw7PjpxksDFGdryYPdtzIBPO+6Gj10HY3nWCK985NVGHNcLyXP0uNb6b34nu3
+pN1O0ghjNObVjGaTcrVJUis=
+-----END PRIVATE KEY-----
+`
+
+func TestPaylabsCallback(t *testing.T) {
+	requestID := uuid.NewString()
+	config := Config{
+		BaseURL:    "https://sit-pay.paylabs.co.id",
+		PrivateKey: RSAKEY,
+		PublicKey:  PUBLIC_KEY,
+		PartnerID:  "000001",
+	}
+
+	app := fiber.New()
+	app.Post("/callback", func(c *fiber.Ctx) error {
+		data, res, err := PaylabsCallback(config, c.Request())
+		status := fiber.StatusOK
+		if err != nil {
+			status = fiber.StatusBadRequest
+		}
+
+		if data != nil {
+			utils.AssertEqual(t, requestID, data.RequestID)
+		}
+
+		return c.Status(status).JSON(res)
+	})
+
+	body := fmt.Sprintf(`{
+		"merchantId":"%s",
+		"requestId":"%s",
+		"errCode":"0",
+		"paymentType":"MandiriVA",
+		"amount":"150000.00",
+		"createTime":"20230619221611",
+		"successTime":"20230621094325",
+		"merchantTradeNo":"673492076",
+		"platformTradeNo":"2023061929000000001",
+		"status":"02",
+		"vaCode":"8959410619000001",
+		"transFeeRate":"0",
+		"transFeeAmount":"0",
+		"totalTransFee":"0",
+		"vatFee":"0"
+	}`, config.PartnerID, requestID)
+	timestamp := time.Now().Format(time.RFC3339Nano)
+
+	req, err := http.NewRequest("POST", "/callback", strings.NewReader(body))
+	utils.AssertEqual(t, nil, err)
+	req.Header.Add("Content-type", "application/json;charset=utf-8")
+	req.Header.Add("X-Request-ID", requestID)
+	req.Header.Add("X-Partner-ID", config.PartnerID)
+	req.Header.Add("X-Timestamp", timestamp)
+
+	signature, err := internal.SHA256WithRSA(PRIVATEKEY, body)
+	utils.AssertEqual(t, nil, err)
+	req.Header.Add("X-Signature", signature)
+
+	res, err := app.Test(req)
+	utils.AssertEqual(t, nil, err)
+	utils.AssertEqual(t, 200, res.StatusCode)
+
+	bodyRaw, err := io.ReadAll(res.Body)
+	res.Body.Close()
+	utils.AssertEqual(t, nil, err)
+	utils.AssertEqual(t, true, regexp.MustCompile(`"errCode":"00"`).Match(bodyRaw))
+	utils.AssertEqual(t, true, regexp.MustCompile(`"errCodeDes":"Success"`).Match(bodyRaw))
+
+	// bad signature request
+	req, err = http.NewRequest("POST", "/callback", strings.NewReader(body))
+	utils.AssertEqual(t, nil, err)
+	req.Header.Add("Content-type", "application/json;charset=utf-8")
+	req.Header.Add("X-Request-ID", requestID)
+	req.Header.Add("X-Partner-ID", config.PartnerID)
+	req.Header.Add("X-Timestamp", timestamp)
+
+	signature, err = internal.SHA256WithRSA(BAD_PRIVATEKEY, body)
+	utils.AssertEqual(t, nil, err)
+	req.Header.Add("X-Signature", signature)
+
+	res, err = app.Test(req)
+	utils.AssertEqual(t, nil, err)
+	utils.AssertEqual(t, 400, res.StatusCode)
+
+	bodyRaw, err = io.ReadAll(res.Body)
+	res.Body.Close()
+	utils.AssertEqual(t, nil, err)
+	utils.AssertEqual(t, true, regexp.MustCompile(`"errCode":"01"`).Match(bodyRaw))
+	utils.AssertEqual(t, true, !regexp.MustCompile(`"errCodeDes":"Success"`).Match(bodyRaw))
+}
+
+func TestPaylabsCallbackNetHTTP(t *testing.T) {
+	config := Config{
+		BaseURL:    "https://sit-pay.paylabs.co.id",
+		PrivateKey: RSAKEY,
+		PublicKey:  PUBLIC_KEY,
+		PartnerID:  "000001",
+	}
+
+	requestID := uuid.NewString()
+	body := fmt.Sprintf(`{
+		"merchantId":"%s",
+		"requestId":"%s",
+		"errCode":"0",
+		"paymentType":"MandiriVA",
+		"amount":"150000.00",
+		"createTime":"20230619221611",
+		"successTime":"20230621094325",
+		"merchantTradeNo":"673492076",
+		"platformTradeNo":"2023061929000000001",
+		"status":"02",
+		"vaCode":"8959410619000001",
+		"transFeeRate":"0",
+		"transFeeAmount":"0",
+		"totalTransFee":"0",
+		"vatFee":"0"
+	}`, config.PartnerID, requestID)
+	timestamp := time.Now().Format(time.RFC3339Nano)
+	req := &http.Request{
+		Method: http.MethodPost,
+		URL:    &url.URL{Path: "/callback"},
+		Header: http.Header{
+			"Content-type": {"application/json;charset=utf-8"},
+			"X-Request-ID": {requestID},
+			"X-Partner-ID": {config.PartnerID},
+			"X-Timestamp":  {timestamp},
+		},
+		Body: io.NopCloser(strings.NewReader(body)),
+	}
+
+	signature, err := internal.SHA256WithRSA(PRIVATEKEY, body)
+	utils.AssertEqual(t, nil, err)
+	req.Header.Add("X-Signature", signature)
+
+	data, res, err := PaylabsCallback(config, req)
+	utils.AssertEqual(t, nil, err)
+	utils.AssertEqual(t, requestID, data.RequestID)
+	utils.AssertEqual(t, "00", res.ErrCode)
+	utils.AssertEqual(t, "Success", res.ErrCodeDes)
+}
