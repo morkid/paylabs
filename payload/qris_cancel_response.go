@@ -13,8 +13,8 @@ package payload
 // expiredTime	String(16)	No	yyyyMMddHHmmss
 // status	String(32)	No	01 PENDING 09 FAILED 06 CANCEL
 type QrisCancelResponse struct {
-	ErrCode         string `json:"errCode,omitempty" example:"0"`
-	ErrCodeDes      string `json:"errCodeDes,omitempty" example:"bad request"`
+	Info
+	ErrorResponse
 	StoreID         string `json:"storeId,omitempty" example:"123"`
 	PaymentType     string `json:"paymentType,omitempty" example:"QRIS"`
 	Amount          string `json:"amount,omitempty" example:"10000.00"`

@@ -54,6 +54,22 @@ func TestPaylabsQRIS(t *testing.T) {
 					fmt.Println(string(reqBody))
 				}
 
+				if req.URL.Path == "/example" {
+					return &lib.HttpClientInterceptor{
+						Coupdetat: func(req *http.Request) (res *http.Response, err error) {
+							return &http.Response{
+								StatusCode: 400,
+								Body:       io.NopCloser(strings.NewReader(`{"errCode":"400","errCodeDes":"Bad Request"}`)),
+								Proto:      "HTTP/1.1",
+								Header: http.Header{
+									"X-Signature":  []string{"test-signature"},
+									"X-Request-ID": []string{"test-request-id"},
+								},
+							}, nil
+						},
+					}
+				}
+
 				return &lib.HttpClientInterceptor{
 					Coupdetat: func(req *http.Request) (res *http.Response, err error) {
 						return &http.Response{
@@ -81,6 +97,14 @@ func TestPaylabsQRIS(t *testing.T) {
 
 	err = pl.ValidateSignature(signature, "hello world")
 	utils.AssertEqual(t, nil, err)
+
+	res, err = pl.request("/example", qris, uuid.NewString())
+	utils.AssertEqual(t, false, err == nil)
+	utils.AssertEqual(t, 400, res.StatusCode)
+
+	httpLog, ok := err.(*lib.HttpLog)
+	utils.AssertEqual(t, true, ok)
+	utils.AssertEqual(t, 400, httpLog.StatusCode)
 }
 
 const RSAKEY = `-----BEGIN RSA PRIVATE KEY-----
@@ -194,7 +218,7 @@ func TestPaylabsCallback(t *testing.T) {
 
 	app := fiber.New()
 	app.Post("/callback", func(c *fiber.Ctx) error {
-		data, res, err := PaylabsCallback(config, c.Request())
+		data, res, err := PaylabsCallbackWithConfig(config, c.Request())
 		status := fiber.StatusOK
 		if err != nil {
 			status = fiber.StatusBadRequest
@@ -313,7 +337,7 @@ func TestPaylabsCallbackNetHTTP(t *testing.T) {
 	utils.AssertEqual(t, nil, err)
 	req.Header.Add("X-Signature", signature)
 
-	data, res, err := PaylabsCallback(config, req)
+	data, res, err := PaylabsCallbackWithConfig(config, req)
 	utils.AssertEqual(t, nil, err)
 	utils.AssertEqual(t, requestID, data.RequestID)
 	utils.AssertEqual(t, "00", res.ErrCode)

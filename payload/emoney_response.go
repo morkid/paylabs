@@ -32,8 +32,8 @@ package payload
 //   - appDeeplink	String(200)	No	Langsung buka di App
 //   - pushPay	String(200)	No	User buka Akun APP untuk konfirmasi pembayaran
 type EMoneyResponse struct {
-	ErrCode         string        `json:"errCode,omitempty"`
-	ErrCodeDes      string        `json:"errCodeDes,omitempty"`
+	Info
+	ErrorResponse
 	StoreID         string        `json:"storeId,omitempty"`
 	PaymentType     string        `json:"paymentType,omitempty"`
 	RequestAmount   string        `json:"requestAmount,omitempty"`

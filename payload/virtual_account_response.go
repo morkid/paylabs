@@ -28,8 +28,7 @@ package payload
 //   - url	String(200)	No	Product URL
 //   - quantity	Number(4)	Yes	Product Quantity
 type VirtualAccountResponse struct {
-	ErrCode         string        `json:"errCode,omitempty" example:"0"`
-	ErrCodeDes      string        `json:"errCodeDes,omitempty" example:""`
+	ErrorResponse
 	StoreID         string        `json:"storeId,omitempty" example:"5eb63bbbe01eeed093cb22bb8f5acd"`
 	PaymentType     string        `json:"paymentType,omitempty" example:"VA"`
 	RequestAmount   string        `json:"requestAmount,omitempty" example:"10000.00"`
