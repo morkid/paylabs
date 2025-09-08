@@ -79,7 +79,23 @@ func TestPaylabsQRIS(t *testing.T) {
 							Status:     "200 OK",
 							StatusCode: 200,
 							Body: io.NopCloser(strings.NewReader(`{
-								"success": true
+								"merchantId": "010539",
+								"requestId": "20250908211052826",
+								"errCode": "0",
+								"paymentType": "QRIS",
+								"amount": "10000.00",
+								"merchantTradeNo": "20250908211052826",
+								"createTime": "20250908141059",
+								"platformTradeNo": "2025090853900000047",
+								"expiredTime": "20250909141059",
+								"status": "01",
+								"productName": "Test",
+								"transFeeRate": "0.007000",
+								"transFeeAmount": "0.00",
+								"totalTransFee": "70.00",
+								"vatFee": "0",
+								"qrCode": "MOCK-QRIS:2025090853900000047",
+								"qrisUrl": "https://sit-payer.paylabs.co.id/payer-api/qr?43a384c07fe939fe72641747ebee3e69MOCK-QRIS%3A2025090853900000047"
 							}`)),
 						}, nil
 					},
@@ -88,9 +104,9 @@ func TestPaylabsQRIS(t *testing.T) {
 		},
 	})
 
-	res, err := pl.request("/payment/v2.1/qris/create", qris, uuid.NewString())
+	qrisResponse, err := pl.CreateQrisPayment(qris, uuid.NewString())
 	utils.AssertEqual(t, nil, err)
-	utils.AssertEqual(t, 200, res.StatusCode)
+	utils.AssertEqual(t, "0", qrisResponse.ErrCode)
 
 	signature, err := internal.SHA256WithRSA(RSAKEY, "hello world")
 	utils.AssertEqual(t, nil, err)
@@ -98,7 +114,7 @@ func TestPaylabsQRIS(t *testing.T) {
 	err = pl.ValidateSignature(signature, "hello world")
 	utils.AssertEqual(t, nil, err)
 
-	res, err = pl.request("/example", qris, uuid.NewString())
+	res, err := pl.request("/example", qris, uuid.NewString())
 	utils.AssertEqual(t, false, err == nil)
 	utils.AssertEqual(t, 400, res.StatusCode)
 
@@ -342,4 +358,159 @@ func TestPaylabsCallbackNetHTTP(t *testing.T) {
 	utils.AssertEqual(t, requestID, data.RequestID)
 	utils.AssertEqual(t, "00", res.ErrCode)
 	utils.AssertEqual(t, "Success", res.ErrCodeDes)
+}
+
+func TestCreateVAPayment(t *testing.T) {
+	requestID := uuid.NewString()
+	tradeNo := uuid.NewString()
+	pl := New(Config{
+		BaseURL:    "https://sit-pay.paylabs.co.id",
+		PrivateKey: RSAKEY,
+		PublicKey:  PUBLIC_KEY,
+		PartnerID:  "000001",
+		HttpConfig: lib.HttpConfig{
+			Timeout:                20,
+			LogEnabled:             true,
+			LogResponseBodyEnabled: true,
+			Interceptor: func(req *http.Request) error {
+				fmt.Println("X-Signature:", req.Header.Get("X-Signature"))
+				fmt.Println("X-Partner-ID:", req.Header.Get("X-Partner-ID"))
+				fmt.Println("X-Request-ID:", req.Header.Get("X-Request-ID"))
+				fmt.Println("X-Timestamp:", req.Header.Get("X-Timestamp"))
+				fmt.Println("Content-type:", req.Header.Get("Content-type"))
+				reqBody, err := io.ReadAll(req.Body)
+				defer req.Body.Close()
+				if err == nil {
+					fmt.Println()
+					fmt.Println(string(reqBody))
+				}
+
+				return &lib.HttpClientInterceptor{
+					Coupdetat: func(req *http.Request) (res *http.Response, err error) {
+						return &http.Response{
+							Header: http.Header{
+								"content-type": []string{"application/json"},
+							},
+							Status:     "200 OK",
+							StatusCode: 200,
+							Body: io.NopCloser(strings.NewReader(fmt.Sprintf(`{
+								"merchantId": "000001",
+								"requestId": "%s",
+								"errCode": "0",
+								"paymentType": "MaybankVA",
+								"amount": "15000.00",
+								"merchantTradeNo": "%s",
+								"createTime": "20250908140303",
+								"platformTradeNo": "2025090853900000046",
+								"expiredTime": "20250908140327",
+								"status": "01",
+								"productName": "Mouse",
+								"transFeeRate": "0.000000",
+								"transFeeAmount": "1500.00",
+								"totalTransFee": "1500.00",
+								"vatFee": "0",
+								"vaCode": "9999991001652157"
+							}`, requestID, tradeNo))),
+						}, nil
+					},
+				}
+			},
+		},
+	})
+
+	payloadString := fmt.Sprintf(`{
+		"merchantTradeNo": "%s",
+		"paymentType": "MaybankVA",
+		"amount": "15000",
+		"productName": "Mouse",
+		"payer": "Paylabs"
+	}`, tradeNo)
+
+	var va payload.VirtualAccountRequest
+	err := json.Unmarshal([]byte(payloadString), &va)
+	utils.AssertEqual(t, nil, err)
+
+	res, err := pl.CreateVAPayment(va, requestID)
+	utils.AssertEqual(t, nil, err)
+	utils.AssertEqual(t, "01", res.Status)
+}
+
+func TestCreateEMoneyPayment(t *testing.T) {
+	requestID := uuid.NewString()
+	tradeNo := uuid.NewString()
+	pl := New(Config{
+		BaseURL:    "https://sit-pay.paylabs.co.id",
+		PrivateKey: RSAKEY,
+		PublicKey:  PUBLIC_KEY,
+		PartnerID:  "000001",
+		HttpConfig: lib.HttpConfig{
+			Timeout:                20,
+			LogEnabled:             true,
+			LogResponseBodyEnabled: true,
+			Interceptor: func(req *http.Request) error {
+				fmt.Println("X-Signature:", req.Header.Get("X-Signature"))
+				fmt.Println("X-Partner-ID:", req.Header.Get("X-Partner-ID"))
+				fmt.Println("X-Request-ID:", req.Header.Get("X-Request-ID"))
+				fmt.Println("X-Timestamp:", req.Header.Get("X-Timestamp"))
+				fmt.Println("Content-type:", req.Header.Get("Content-type"))
+				reqBody, err := io.ReadAll(req.Body)
+				defer req.Body.Close()
+				if err == nil {
+					fmt.Println()
+					fmt.Println(string(reqBody))
+				}
+
+				return &lib.HttpClientInterceptor{
+					Coupdetat: func(req *http.Request) (res *http.Response, err error) {
+						return &http.Response{
+							Header: http.Header{
+								"content-type": []string{"application/json"},
+							},
+							Status:     "200 OK",
+							StatusCode: 200,
+							Body: io.NopCloser(strings.NewReader(fmt.Sprintf(`{
+								"merchantId": "010539",
+								"requestId": "%s",
+								"errCode": "0",
+								"paymentType": "SHOPEEBALANCE",
+								"amount": "15000.00",
+								"merchantTradeNo": "%s",
+								"createTime": "20250908141326",
+								"platformTradeNo": "2025090853900000050",
+								"expiredTime": "20250909141326",
+								"status": "01",
+								"productName": "Test",
+								"redirectUrl": "http://google.com",
+								"transFeeRate": "0.000000",
+								"transFeeAmount": "3000.00",
+								"totalTransFee": "3000.00",
+								"vatFee": "0",
+								"paymentActions": {
+									"mobilePayUrl": "https://sit-payer.paylabs.co.id/payer-api/v1/callback/forward/NjAxLTYwMQ/ef7242476eeeadc61c70ca72991f61ac7e5c97e081d8faad642891a58a1640ed"
+								}
+							}`, requestID, tradeNo))),
+						}, nil
+					},
+				}
+			},
+		},
+	})
+
+	payloadString := fmt.Sprintf(`{
+		"merchantTradeNo": "%s",
+		"paymentType": "SHOPEEBALANCE",
+		"amount": "15000.00",
+		"productName": "Test",
+		"paymentParams": {
+			"redirectUrl": "http://google.com"
+		}
+	}`, tradeNo)
+
+	var emoney payload.EMoneyRequest
+	err := json.Unmarshal([]byte(payloadString), &emoney)
+	utils.AssertEqual(t, nil, err)
+
+	res, err := pl.CreateEMoneyPayment(emoney, requestID)
+	utils.AssertEqual(t, nil, err)
+	utils.AssertEqual(t, "01", res.Status)
 }

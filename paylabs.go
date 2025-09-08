@@ -12,7 +12,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/google/uuid"
 	"github.com/valyala/fasthttp"
 )
 
@@ -68,12 +67,34 @@ func (p *Paylabs) headerToMap(header http.Header) map[string]string {
 	return out
 }
 
-func (p *Paylabs) CreateVA(body payload.VirtualAccountRequest) (res *payload.VirtualAccountResponse, err error) {
-	requestID := strings.ReplaceAll(uuid.New().String(), "-", "")
+// CreateVA creates a Virtual Account (VA) using the Paylabs API.
+func (p *Paylabs) CreateVAPayment(body payload.VirtualAccountRequest, requestID string) (res *payload.VirtualAccountResponse, err error) {
 	var httpRes *http.Response
 	httpRes, err = p.request("/payment/v2.1/va/create", body, requestID)
 	if err == nil {
 		res = &payload.VirtualAccountResponse{}
+		err = lib.JsonResponse(httpRes, res)
+	}
+
+	return
+}
+
+func (p *Paylabs) CreateQrisPayment(body payload.QrisRequest, requestID string) (res *payload.QrisResponse, err error) {
+	var httpRes *http.Response
+	httpRes, err = p.request("/payment/v2.1/qris/create", body, requestID)
+	if err == nil {
+		res = &payload.QrisResponse{}
+		err = lib.JsonResponse(httpRes, res)
+	}
+
+	return
+}
+
+func (p *Paylabs) CreateEMoneyPayment(body payload.EMoneyRequest, requestID string) (res *payload.EMoneyResponse, err error) {
+	var httpRes *http.Response
+	httpRes, err = p.request("/payment/v2.1/ewallet/create", body, requestID)
+	if err == nil {
+		res = &payload.EMoneyResponse{}
 		err = lib.JsonResponse(httpRes, res)
 	}
 
