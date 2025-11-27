@@ -1,17 +1,18 @@
 package payload
 
 // QrisCancelResponse is the response payload for cancelling a QRIS transaction
-// errCode	String(32)	Yes	0 adalah sukses, untuk lainnya bisa lihat tabel Kode Error
-// errCodeDes	String(128)	No	Deskripsi terkait error
-// storeId	String(30)	No	Jika Merchant memiliki cabang dan ingin membuat order dengan ID cabang
-// paymentType	String(20)	Yes	Nama dari Jenis Pembayaran, cek tabel Jenis Pembayaran
-// amount	decimal(12,2)	Yes	Nominal dalam Rupiah Indonesia, with 2 decimal places
-// merchantTradeNo	String(32)	Yes	Kode unik yang dibuat oleh Merchant untuk setiap transaksi
-// createTime	String(16)	No	yyyyMMddHHmmss
-// qrCode	String(300)	No	Kode dari QRIS
-// platformTradeNo	String(32)	No	Nomor transaksi di Paylabs
-// expiredTime	String(16)	No	yyyyMMddHHmmss
-// status	String(32)	No	01 PENDING 09 FAILED 06 CANCEL
+//
+//	errCode	String(32)	Yes	0 adalah sukses, untuk lainnya bisa lihat tabel Kode Error
+//	errCodeDes	String(128)	No	Deskripsi terkait error
+//	storeId	String(30)	No	Jika Merchant memiliki cabang dan ingin membuat order dengan ID cabang
+//	paymentType	String(20)	Yes	Nama dari Jenis Pembayaran, cek tabel Jenis Pembayaran
+//	amount	decimal(12,2)	Yes	Nominal dalam Rupiah Indonesia, with 2 decimal places
+//	merchantTradeNo	String(32)	Yes	Kode unik yang dibuat oleh Merchant untuk setiap transaksi
+//	createTime	String(16)	No	yyyyMMddHHmmss
+//	qrCode	String(300)	No	Kode dari QRIS
+//	platformTradeNo	String(32)	No	Nomor transaksi di Paylabs
+//	expiredTime	String(16)	No	yyyyMMddHHmmss
+//	status	String(32)	No	01 PENDING 09 FAILED 06 CANCEL
 type QrisCancelResponse struct {
 	Info
 	ErrorResponse

@@ -1,10 +1,11 @@
 package payload
 
 // QrisCancelRequest is the request payload for cancelling a QRIS transaction
-// storeId	String(30)	No	Jika Merchant memiliki cabang dan ingin membuat order dengan ID cabang
-// merchantTradeNo	String(32)	Yes	Kode unik yang dibuat oleh Merchant untuk setiap transaksi
-// platformTradeNo	String(32)	Yes	Nomor order di platform Paylabs
-// qrCode	String(300)	No	Kode dari QRIS
+//
+//	storeId	String(30)	No	Jika Merchant memiliki cabang dan ingin membuat order dengan ID cabang
+//	merchantTradeNo	String(32)	Yes	Kode unik yang dibuat oleh Merchant untuk setiap transaksi
+//	platformTradeNo	String(32)	Yes	Nomor order di platform Paylabs
+//	qrCode	String(300)	No	Kode dari QRIS
 type QrisCancelRequest struct {
 	StoreID         string `json:"storeId,omitempty" example:"5eb63bbbe01eeed093cb22bb8f5acd"`
 	MerchantTradeNo string `json:"merchantTradeNo,omitempty" example:"100100011649756102739"`

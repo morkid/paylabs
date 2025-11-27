@@ -15,44 +15,52 @@ import (
 	"github.com/valyala/fasthttp"
 )
 
-// Config configuration for the Paylabs SDK
+// Config is a base configuration for the Paylabs SDK
 type Config struct {
-	BaseURL    string
-	PrivateKey string
-	PublicKey  string
-	PartnerID  string
-	HttpConfig lib.HttpConfig
+	BaseURL    string         // Base URL
+	PrivateKey string         // Private Key
+	PublicKey  string         // Public Key
+	PartnerID  string         // Partner ID
+	HttpConfig lib.HttpConfig // HTTP Config
 }
 
 // Paylabs Golang SDK
 // This is a Go library to integrate your application with Paylabs.
 // Learn More about Paylabs, see: https://paylabs.co.id/api-reference.html.
 //
-// Data Signing Rules:
+// # Data Signing Rules
 //
-//  1. Both Paylabs and Merchant each generate a pair of keys 2048 bits RSA (PKCS8 format). And both will exchanges public key (Not private key).
-//     a. Merchant must send public key to Paylabs CS email (cs@paylabs.co.id)
-//     b. Upon merchant activation, there will be an email sent to merchant containing public key from Paylabs.
+// Both Paylabs and Merchant each generate a pair of keys 2048 bits RSA (PKCS8 format). And both will exchanges public key (Not private key).
 //
-//  2. Please do minify to the body request with the following rules:
+//   - Merchant must send public key to Paylabs CS email (cs@paylabs.co.id)
 //
-//     - Remove from the JSON format content all the symbols and space related characters such as \n,\r,\t , .
+//   - Upon merchant activation, there will be an email sent to merchant containing public key from Paylabs.
 //
-//     - If the value of the field is null, then you don't have to include such fields in the creating signature process.
+// Please do minify to the body request with the following rules:
 //
-//  3. Prepare the strings:
+//   - Remove from the JSON format content all the symbols and space related characters such as \n,\r,\t , .
 //
-//     stringContent: HTTPMethod:EndpointUrl:Lowercase(SHA256Hex(minify(body))):TimeStamp
+//   - If the value of the field is null, then you don't have to include such fields in the creating signature process.
 //
-//     HTTPMethod: POST
+// Prepare the strings content:
 //
-//     EndpointUrl: /payment/v2.1/va/create
+//	HTTPMethod:EndpointUrl:Lowercase(SHA256Hex(minify(body))):TimeStamp
 //
-//     TimeStamp: Request header's X-TIMESTAMP
+// HTTPMethod:
 //
-//  4. Signing method:
+//	POST
 //
-//     X-SIGNATURE: Base64(SHA256withRSA(stringContent, privateKey))
+// EndpointUrl:
+//
+//	/payment/v2.1/va/create
+//
+// TimeStamp:
+//
+//	Request header's X-TIMESTAMP in time.RFC3339Nano format
+//
+// Signing method:
+//
+//	X-SIGNATURE: Base64(SHA256withRSA(stringContent, privateKey))
 type Paylabs struct {
 	Config     Config
 	httpClient *http.Client
@@ -79,6 +87,7 @@ func (p *Paylabs) CreateVAPayment(body payload.VirtualAccountRequest, requestID 
 	return
 }
 
+// CreateQrisPayment creates a QRIS payment using the Paylabs API.
 func (p *Paylabs) CreateQrisPayment(body payload.QrisRequest, requestID string) (res *payload.QrisResponse, err error) {
 	var httpRes *http.Response
 	httpRes, err = p.request("/payment/v2.1/qris/create", body, requestID)
@@ -90,6 +99,7 @@ func (p *Paylabs) CreateQrisPayment(body payload.QrisRequest, requestID string) 
 	return
 }
 
+// CreateEMoneyPayment creates an E-Money payment using the Paylabs API.
 func (p *Paylabs) CreateEMoneyPayment(body payload.EMoneyRequest, requestID string) (res *payload.EMoneyResponse, err error) {
 	var httpRes *http.Response
 	httpRes, err = p.request("/payment/v2.1/ewallet/create", body, requestID)
