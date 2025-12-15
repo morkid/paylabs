@@ -121,6 +121,10 @@ func TestPaylabsQRIS(t *testing.T) {
 	httpLog, ok := err.(*lib.HttpLog)
 	utils.AssertEqual(t, true, ok)
 	utils.AssertEqual(t, 400, httpLog.StatusCode)
+
+	qrisResponse, err = pl.InquiryQRIS(qrisResponse.MerchantTradeNo, uuid.NewString())
+	utils.AssertEqual(t, nil, err)
+	utils.AssertEqual(t, "0", qrisResponse.ErrCode)
 }
 
 const RSAKEY = `-----BEGIN RSA PRIVATE KEY-----
@@ -433,6 +437,10 @@ func TestCreateVAPayment(t *testing.T) {
 	res, err := pl.CreateVAPayment(va, requestID)
 	utils.AssertEqual(t, nil, err)
 	utils.AssertEqual(t, "01", res.Status)
+
+	res, err = pl.InquiryVA(res.MerchantTradeNo, res.PaymentType, uuid.NewString())
+	utils.AssertEqual(t, nil, err)
+	utils.AssertEqual(t, "0", res.ErrCode)
 }
 
 func TestCreateEMoneyPayment(t *testing.T) {
@@ -513,4 +521,8 @@ func TestCreateEMoneyPayment(t *testing.T) {
 	res, err := pl.CreateEMoneyPayment(emoney, requestID)
 	utils.AssertEqual(t, nil, err)
 	utils.AssertEqual(t, "01", res.Status)
+
+	res, err = pl.InquiryEMoney(res.MerchantTradeNo, res.PaymentType, uuid.NewString())
+	utils.AssertEqual(t, nil, err)
+	utils.AssertEqual(t, "0", res.ErrCode)
 }
