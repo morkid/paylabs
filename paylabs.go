@@ -155,6 +155,8 @@ func (p *Paylabs) request(path string, body any, requestID string) (res *http.Re
 		bodyBytes, _ := io.ReadAll(res.Body)
 		res.Body.Close()
 		res.Body = io.NopCloser(bytes.NewBuffer(bodyBytes))
+		out := map[string]any{}
+		json.Unmarshal(bodyBytes, &out)
 
 		err = &lib.HttpLog{
 			Tag:          "CREATE_VA",
@@ -163,7 +165,7 @@ func (p *Paylabs) request(path string, body any, requestID string) (res *http.Re
 			StatusCode:   res.StatusCode,
 			Headers:      p.headerToMap(req.Header),
 			RequestBody:  body,
-			ResponseBody: string(bodyBytes),
+			ResponseBody: out,
 		}
 	}
 
