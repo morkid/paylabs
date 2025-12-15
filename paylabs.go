@@ -90,6 +90,7 @@ func (p *Paylabs) CreateVAPayment(body payload.VirtualAccountRequest, requestID 
 // CreateQrisPayment creates a QRIS payment using the Paylabs API.
 func (p *Paylabs) CreateQrisPayment(body payload.QrisRequest, requestID string) (res *payload.QrisResponse, err error) {
 	var httpRes *http.Response
+	body.PaymentType = "QRIS"
 	httpRes, err = p.request("/payment/v2.1/qris/create", body, requestID)
 	if err == nil {
 		res = &payload.QrisResponse{}
