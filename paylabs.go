@@ -112,6 +112,57 @@ func (p *Paylabs) CreateEMoneyPayment(body payload.EMoneyRequest, requestID stri
 	return
 }
 
+// InquiryVA Inquiry VA
+func (p *Paylabs) InquiryVA(tradeNumber string, paymentType string, requestID string) (res *payload.VirtualAccountResponse, err error) {
+	var httpRes *http.Response
+	body := map[string]any{
+		"merchantTradeNo": tradeNumber,
+		"paymentType":     paymentType,
+	}
+
+	httpRes, err = p.request("/payment/v2.1/va/query", body, requestID)
+	if err == nil {
+		res = &payload.VirtualAccountResponse{}
+		err = lib.JsonResponse(httpRes, res)
+	}
+
+	return
+}
+
+// InquiryQRIS Inquiry QRIS
+func (p *Paylabs) InquiryQRIS(tradeNumber string, requestID string) (res *payload.QrisResponse, err error) {
+	var httpRes *http.Response
+	body := map[string]any{
+		"merchantTradeNo": tradeNumber,
+		"paymentType":     "QRIS",
+	}
+
+	httpRes, err = p.request("/payment/v2.1/qris/query", body, requestID)
+	if err == nil {
+		res = &payload.QrisResponse{}
+		err = lib.JsonResponse(httpRes, res)
+	}
+
+	return
+}
+
+// InquiryEMoney Inquiry EMoney
+func (p *Paylabs) InquiryEMoney(tradeNumber string, paymentType string, requestID string) (res *payload.EMoneyResponse, err error) {
+	var httpRes *http.Response
+	body := map[string]any{
+		"merchantTradeNo": tradeNumber,
+		"paymentType":     paymentType,
+	}
+
+	httpRes, err = p.request("/payment/v2.1/ewallet/query", body, requestID)
+	if err == nil {
+		res = &payload.EMoneyResponse{}
+		err = lib.JsonResponse(httpRes, res)
+	}
+
+	return
+}
+
 // ValidateSignature validates the signature of a request.
 func (p *Paylabs) ValidateSignature(signature, body string) error {
 	return internal.SHA256WithRSAValidate(p.Config.PublicKey, body, signature)
