@@ -1,6 +1,7 @@
 /*
 !*.go
 !go.mod
+!go.sum
 !.gitignore
 !internal/
 !lib/

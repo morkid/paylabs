@@ -151,6 +151,11 @@ func (p *Paylabs) request(path string, body any, requestID string) (res *http.Re
 	}
 
 	if res != nil && res.StatusCode >= 400 {
+
+		bodyBytes, _ := io.ReadAll(res.Body)
+		res.Body.Close()
+		res.Body = io.NopCloser(bytes.NewBuffer(bodyBytes))
+
 		err = &lib.HttpLog{
 			Tag:          "CREATE_VA",
 			URL:          req.URL.String(),
@@ -158,7 +163,7 @@ func (p *Paylabs) request(path string, body any, requestID string) (res *http.Re
 			StatusCode:   res.StatusCode,
 			Headers:      p.headerToMap(req.Header),
 			RequestBody:  body,
-			ResponseBody: res,
+			ResponseBody: string(bodyBytes),
 		}
 	}
 
